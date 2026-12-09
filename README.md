@@ -1,14 +1,46 @@
 # Mortgage Decision Planner
 
-A one-page planner for a question millions of homeowners face: keep the mortgage you have, recast it, prepay it, or refinance?  And if you locked in a low rate, what does giving it up actually cost?
+A one-page planner for the two mortgage questions people are asking in a high-rate market:
 
-A 3% mortgage looks like a fixed bill, but it's also an asset.  Replacing $100,000 of 3% debt with a new 7% loan adds about $4,000 of interest in the first year and about $244 to the monthly payment.  On a $355,000 balance at today's rates, the below-market payments are worth over $100,000.  This planner puts numbers on that, then compares every realistic move on the same footing.
+1. **Can I buy right now?**  What will lenders see in my debt-to-income ratios, how much house can I afford, and how much cash do I need?  Covers first homes, vacation homes and rental properties.
+2. **What should I do with the loan I have?**  Keep, recast, prepay or refinance, and what does it cost to give up a low rate?
 
-![Planner screenshot](docs/screenshot.png)
+A 3% mortgage looks like a fixed bill, but it's also an asset.  Replacing $100,000 of 3% debt with a new 7% loan adds about $4,000 of interest in the first year and about $244 to the monthly payment.  On a $355,000 balance at today's rates, the below-market payments are worth over $100,000.  This planner puts numbers on that, and on what a new purchase would look like to a lender.
 
-> **All loan and household data in this repo is fictional.**  The two sample loans (a 3% loan and a 7.75% loan) are made up.  Market rates are real national averages from public data.
+![Can I buy? tab](docs/screenshot.png)
 
-## What it shows
+> **All household and loan data in this repo is fictional.**  The sample buyers and loans are made up.  Market rates are real national averages from public data.
+
+## Can I buy?
+
+- **Headline numbers:** monthly housing payment, housing and total debt ratios, cash to close, a verdict (Comfortable, Approvable, Stretch or Over the limit) and the most house you can buy at standard limits.
+- **Monthly payment:** principal and interest, property tax, insurance, HOA dues and mortgage insurance (PMI, FHA premiums or the VA funding fee).
+- **What lenders will see:** the same home checked against conventional, FHA and VA rules, each with its own down payment minimum, mortgage insurance and debt-to-income limits.  Loans above the conforming limit are treated as jumbo.
+- **How much house can you buy:** the maximum price at comfortable (28% / 36%), standard and maximum debt ratios, solved backward from income, debts, cash and rate.  The table says whether debt-to-income, cash or loan rules set the limit, and a chart shows the debt ratio rising with the price.
+- **Cash to close:** down payment, closing costs and points, the reserves lenders require, and what's left over.
+- **Down payment options:** the same home at 3% to 25% down, showing how mortgage insurance, the payment, the debt ratio and the cash left change.
+- **Property type rules:**
+  - **Vacation home:** the new payment stacks on top of the one you already have, rental income can't be used to qualify, and you need 10% down and 2 months of reserves.
+  - **Rental:** 75% of the expected rent offsets the new payment, and you need 15% down and 6 months of reserves.
+  - **Both:** FHA and VA are for primary homes only.
+
+### 2026 guidelines used
+
+| Rule | Value | Source |
+| --- | --- | --- |
+| Conforming loan limit | $832,750; up to $1,249,125 in high-cost areas | FHFA |
+| FHA loan limit | $541,287 to $1,249,125 by county | HUD |
+| FHA mortgage insurance | 1.75% upfront; 0.50%–0.75% a year | HUD |
+| VA funding fee | 2.15% / 1.5% / 1.25% first use by down payment; 3.3% for later use with under 5% down | VA |
+| Total debt-to-income | Conventional 45% standard, 50% maximum (Fannie Mae DU); FHA 43% / 56.9%; VA 41% guideline | Fannie Mae, HUD, VA |
+| Minimum down payment | Conventional 3% primary (first-time-buyer programs), 10% second home, 15% one-unit rental; FHA 3.5%; VA 0% | Fannie Mae, HUD, VA |
+| Reserves | 2 months for a second home, 6 months for a rental | Fannie Mae |
+
+PMI is estimated from public rate cards by credit score and loan-to-value; you can type an actual quote.  Jumbo limits are typical lender rules and vary.  Limits change every year, and automated underwriting makes the final call, so treat the verdict as a guide, not an approval.
+
+## My current loan
+
+![My current loan tab](docs/screenshot-loan.png)
 
 - **Headline numbers:** your rate vs. today's, your payment, the payment on the same balance at today's rate, what your rate is worth (or costs you), and the best move over the years you'll keep the loan.
 - **Decision matrix:** keep, recast, prepay, refinance into a new 30-year, or refinance into a new 15-year.  Each row shows cash used, the new payment, interest paid, the balance left, net worth compared with keeping the loan, and a Do / Don't / Close call verdict with a plain-English reason.
@@ -17,7 +49,7 @@ A 3% mortgage looks like a fixed bill, but it's also an asset.  Replacing $100,0
 - **What would have to be true:** the refinance rate needed to break even, the savings return below which recasting or prepaying wins, and the market value of your current rate.
 - **Rate history:** weekly 30-year rates since 2019, with your rate and your quote drawn on top.
 
-## How the comparison works
+### How the comparison works
 
 Every option gets the same starting cash and the same monthly budget (today's payment):
 
@@ -37,7 +69,7 @@ The core trade is simple: paying down a loan earns its interest rate, risk-free.
 - **Daily:** Optimal Blue Mortgage Market Indices, 30-year and 15-year fixed conforming.
 - **Weekly:** Freddie Mac Primary Mortgage Market Survey, 30-year and 15-year fixed.
 
-The daily average fills in the refinance rate fields, but your own lender quote is what counts.  Credit score, points, loan size and occupancy all move it, so type your quote over the average.  To refresh the snapshot:
+The daily average fills in the rate fields on both tabs, but your own lender quote is what counts.  Credit score, points, loan size and occupancy all move it, so type your quote over the average.  To refresh the snapshot:
 
 ```bash
 python3 scripts/update_rates.py
@@ -58,21 +90,24 @@ No install and no build step.  It's plain HTML, CSS and JavaScript with no libra
 
   Then open http://localhost:8000.
 
-Your edits are saved in your browser's local storage.  The sample buttons reset them.
+Your edits are saved in your browser's local storage.  The sample buttons reset them.  Links can open a tab directly: `index.html#buy` or `index.html#loan`.
 
 ## Project structure
 
 ```
-index.html               page layout
+index.html               page layout and tabs
 styles.css               light and dark themes
-app.js                   loan math, option simulation, break-even solver, charts (hand-drawn SVG)
+common.js                shared formatting, loan math and charts (hand-drawn SVG)
+tabs.js                  tab switching (#buy, #loan)
+buy.js                   Can I buy?: payment, DTI rules, max-price solver, cash to close
+loan.js                  My current loan: option simulation, break-even solver
 data/rates.js            market-rate snapshot (generated)
 scripts/update_rates.py  refreshes the snapshot from FRED
 ```
 
 ## How it was built
 
-Built with Claude Code as an AI pair programmer.  The finance framing (equal cash and budget across options, net worth as the yardstick, the value of a below-market loan) comes from a finance professional's view of how to compare debt decisions fairly.
+Built with Claude Code as an AI pair programmer.  The finance framing (equal cash and budget across options, net worth as the yardstick, the value of a below-market loan) comes from a finance professional's view of how to compare debt decisions fairly.  Lending limits were checked against FHFA, HUD, VA and Fannie Mae publications for 2026.
 
 ## License
 

@@ -11,16 +11,79 @@
   <header class="top">
     <div>
       <h1>Mortgage Decision Planner</h1>
-      <p class="sub">Keep, recast, prepay or refinance?  See what your current rate is worth against today's rates, what it would cost to give it up, and which move leaves you with the most net worth over the years you expect to keep the loan.</p>
-    </div>
-    <div class="actions">
-      <button class="btn" id="p-low" type="button">Sample: 3% loan</button>
-      <button class="btn" id="p-high" type="button">Sample: 7.75% loan</button>
+      <p class="sub">Can you buy right now, and what will lenders see?  Should you keep, recast, prepay or refinance the loan you have?  One planner for the questions homeowners and buyers are asking in a high-rate market.</p>
     </div>
   </header>
 
-  <p class="notice">Sample data: fictional loans and balances.  Market rates are national averages; enter your own quote for a real decision.  Your edits are saved only in this browser.</p>
+  <nav class="tabs" role="tablist" aria-label="Planner sections">
+    <a href="#buy" role="tab" id="tab-buy-link" aria-controls="tab-buy">Can I buy?</a>
+    <a href="#loan" role="tab" id="tab-loan-link" aria-controls="tab-loan">My current loan</a>
+  </nav>
 
+  <p class="notice">Sample data: fictional households, loans and balances.  Market rates are real national averages; enter your own quote for a real decision.  Your edits are saved only in this browser.</p>
+
+  <section class="tabpanel" id="tab-buy" role="tabpanel" aria-labelledby="tab-buy-link">
+    <div class="panelbar">
+      <p class="panelsub">Your debt-to-income ratios, the most house your income supports, and the cash you need to close, for a first home, a vacation home or a rental.</p>
+      <div class="actions">
+        <button class="btn" id="bp-first" type="button">Sample: first home</button>
+        <button class="btn" id="bp-vac" type="button">Sample: vacation home</button>
+        <button class="btn" id="bp-inv" type="button">Sample: rental property</button>
+      </div>
+    </div>
+    <div class="layout">
+      <aside class="rail" id="buy-rail" aria-label="Purchase assumptions"></aside>
+      <main>
+        <section class="kpis" id="buy-kpis" aria-label="Headline numbers"></section>
+        <div class="grid2">
+          <section class="card">
+            <h2>Monthly housing payment</h2>
+            <p class="cap" id="buy-pay-cap"></p>
+            <div class="wf" id="buy-pay"></div>
+          </section>
+          <section class="card">
+            <h2>Cash to close</h2>
+            <p class="cap">What you need on closing day, and what lenders want left over.</p>
+            <div class="wf" id="buy-cash"></div>
+            <p class="mini" id="buy-cash-note" style="margin:10px 0 0"></p>
+          </section>
+        </div>
+        <section class="card">
+          <h2>What lenders will see</h2>
+          <p class="cap" id="buy-dti-cap"></p>
+          <div class="scroll"><table id="buy-dti"></table></div>
+          <p class="mini" id="buy-dti-note" style="margin:10px 0 0"></p>
+        </section>
+        <section class="card">
+          <h2>How much house can you buy?</h2>
+          <p class="cap" id="buy-max-cap"></p>
+          <div class="scroll"><table id="buy-max"></table></div>
+          <div class="chartbox" id="buy-chart" style="margin-top:14px"></div>
+          <div class="legend" id="buy-lg"></div>
+        </section>
+        <section class="card">
+          <h2>Down payment options</h2>
+          <p class="cap">The same home with different down payments.  Mortgage insurance falls away at 20% down for conventional loans.</p>
+          <div class="scroll"><table id="buy-down"></table></div>
+        </section>
+        <section class="card">
+          <h2>Rules for this purchase</h2>
+          <p class="cap" id="buy-rules-cap"></p>
+          <div class="score rules2" id="buy-rules"></div>
+        </section>
+        <p class="mini foot">For education and planning practice only, not a loan approval or lending advice.  Limits shown are 2026 agency guidelines; lenders can be stricter, and automated underwriting decides the final answer.</p>
+      </main>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="tab-loan" role="tabpanel" aria-labelledby="tab-loan-link" hidden>
+    <div class="panelbar">
+      <p class="panelsub">Keep, recast, prepay or refinance?  See what your current rate is worth against today's rates, what it would cost to give it up, and which move leaves you with the most net worth over the years you expect to keep the loan.</p>
+      <div class="actions">
+        <button class="btn" id="p-low" type="button">Sample: 3% loan</button>
+        <button class="btn" id="p-high" type="button">Sample: 7.75% loan</button>
+      </div>
+    </div>
   <div class="layout">
     <aside class="rail" id="rail" aria-label="Assumptions">
       <div class="horizon">
@@ -81,8 +144,12 @@
       <p class="mini foot">For education and planning practice only, not financial, tax or lending advice.  Taxes, fees and lender rules are simplified.</p>
     </main>
   </div>
+  </section>
 </div>
 <script src="data/rates.js"></script>
-<script src="app.js"></script>
+<script src="common.js"></script>
+<script src="tabs.js"></script>
+<script src="buy.js"></script>
+<script src="loan.js"></script>
 </body>
 </html>
