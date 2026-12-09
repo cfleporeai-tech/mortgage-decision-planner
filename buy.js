@@ -174,7 +174,11 @@ function buildRail(){
 }
 
 /* ---------- render ---------- */
-function update(){ save(); render(); }
+const LISTENERS=[];
+function update(){ save(); render(); LISTENERS.forEach(f=>f()); }
+// Let the "Should I buy?" tab read this tab's home and loan, and re-render when they change.
+const PRESET_LISTENERS=[];
+window.MDP.buy={state:()=>B, calc:o=>calc(o), maxPrice:t=>maxPrice(t), onChange:f=>LISTENERS.push(f), onPreset:f=>PRESET_LISTENERS.push(f), typeName:t=>TYPE_NAME[t]};
 function pill(cls,txt){return `<span class="pill ${cls}">${txt}</span>`;}
 function render(){
   const c=calc(), st=status(c);
@@ -286,7 +290,7 @@ function renderDown(c){
 }
 
 /* ---------- wiring ---------- */
-function loadPreset(k){B=clone(PRESETS[k]);try{localStorage.removeItem(KEY);}catch(e){} buildRail();render();}
+function loadPreset(k){B=clone(PRESETS[k]);try{localStorage.removeItem(KEY);}catch(e){} buildRail();render();PRESET_LISTENERS.forEach(f=>f(k));LISTENERS.forEach(f=>f());}
 document.getElementById("bp-first").addEventListener("click",()=>loadPreset("first"));
 document.getElementById("bp-vac").addEventListener("click",()=>loadPreset("vac"));
 document.getElementById("bp-inv").addEventListener("click",()=>loadPreset("inv"));

@@ -1,9 +1,10 @@
 # Mortgage Decision Planner
 
-A one-page planner for the two mortgage questions people are asking in a high-rate market:
+A one-page planner for the mortgage questions people are asking in a high-rate market:
 
 1. **Can I buy right now?**  What will lenders see in my debt-to-income ratios, how much house can I afford, and how much cash do I need?  Covers first homes, vacation homes and rental properties.
-2. **What should I do with the loan I have?**  Keep, recast, prepay or refinance, and what does it cost to give up a low rate?
+2. **Should I buy?**  Approval limits are generous.  After taxes, utilities, upkeep, savings goals and an emergency fund, does the house still fit, or would it leave me house-poor?  And does buying beat renting over the years I'll stay?
+3. **What should I do with the loan I have?**  Keep, recast, prepay or refinance, and what does it cost to give up a low rate?
 
 A 3% mortgage looks like a fixed bill, but it's also an asset.  Replacing $100,000 of 3% debt with a new 7% loan adds about $4,000 of interest in the first year and about $244 to the monthly payment.  On a $355,000 balance at today's rates, the below-market payments are worth over $100,000.  This planner puts numbers on that, and on what a new purchase would look like to a lender.
 
@@ -37,6 +38,28 @@ A 3% mortgage looks like a fixed bill, but it's also an asset.  Replacing $100,0
 | Reserves | 2 months for a second home, 6 months for a rental | Fannie Mae |
 
 PMI is estimated from public rate cards by credit score and loan-to-value; you can type an actual quote.  Jumbo limits are typical lender rules and vary.  Limits change every year, and automated underwriting makes the final call, so treat the verdict as a guide, not an approval.
+
+## Should I buy?
+
+![Should I buy? tab](docs/screenshot-should.png)
+
+Lenders approve on gross income and the mortgage payment alone.  This tab uses the same home and loan, then judges the purchase the way a financial planner would.  In the first-home sample, a $165,000 household is approved for up to about $840,000.  At the $525,000 price, all-in housing would take 54% of take-home pay and leave the budget $94 short each month.  A comfortable price is closer to $314,000.
+
+- **Monthly budget, today vs. after buying:** take-home pay less the mortgage payment, utilities, maintenance, other debts, living costs and saving goals, with the change in what's left each month.
+- **Planner checklist** (each item rated Good, Tight or Red flag, with editable targets):
+  - all-in housing at 35% of take-home or less
+  - at least 5% of take-home left over each month
+  - retirement saving of 15% of gross including the match
+  - 6 months of essential costs left in the emergency fund after closing
+  - runway if one income stops
+  - room for a major repair (2% of the price)
+  - total debt at 36% of gross or less
+  - staying long enough to beat renting
+- **Approved vs. comfortable:** the lender maximum and standard prices next to the planner's stretch and comfortable prices, with the monthly margin and emergency fund at each.
+- **Rent or buy over time:** net worth from buying (equity after selling costs, plus savings) vs. renting and investing the down payment and any monthly difference.  It shows the break-even year and where you stand on the year you expect to move.
+- **Second homes and rentals:** the new costs stack on top of your current housing.  For a rental, rent counts after a 10% vacancy allowance and the tenant pays utilities.
+
+These are common planning rules of thumb, not personalized advice.
 
 ## My current loan
 
@@ -90,7 +113,7 @@ No install and no build step.  It's plain HTML, CSS and JavaScript with no libra
 
   Then open http://localhost:8000.
 
-Your edits are saved in your browser's local storage.  The sample buttons reset them.  Links can open a tab directly: `index.html#buy` or `index.html#loan`.
+Your edits are saved in your browser's local storage.  The sample buttons reset them.  Links can open a tab directly: `index.html#buy`, `index.html#should` or `index.html#loan`.
 
 ## Project structure
 
@@ -98,8 +121,9 @@ Your edits are saved in your browser's local storage.  The sample buttons reset 
 index.html               page layout and tabs
 styles.css               light and dark themes
 common.js                shared formatting, loan math and charts (hand-drawn SVG)
-tabs.js                  tab switching (#buy, #loan)
+tabs.js                  tab switching (#buy, #should, #loan)
 buy.js                   Can I buy?: payment, DTI rules, max-price solver, cash to close
+should.js                Should I buy?: budget, planner checklist, comfortable price, rent vs. buy
 loan.js                  My current loan: option simulation, break-even solver
 data/rates.js            market-rate snapshot (generated)
 scripts/update_rates.py  refreshes the snapshot from FRED

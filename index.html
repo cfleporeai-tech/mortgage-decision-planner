@@ -17,6 +17,7 @@
 
   <nav class="tabs" role="tablist" aria-label="Planner sections">
     <a href="#buy" role="tab" id="tab-buy-link" aria-controls="tab-buy">Can I buy?</a>
+    <a href="#should" role="tab" id="tab-should-link" aria-controls="tab-should">Should I buy?</a>
     <a href="#loan" role="tab" id="tab-loan-link" aria-controls="tab-loan">My current loan</a>
   </nav>
 
@@ -72,6 +73,43 @@
           <div class="score rules2" id="buy-rules"></div>
         </section>
         <p class="mini foot">For education and planning practice only, not a loan approval or lending advice.  Limits shown are 2026 agency guidelines; lenders can be stricter, and automated underwriting decides the final answer.</p>
+      </main>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="tab-should" role="tabpanel" aria-labelledby="tab-should-link" hidden>
+    <div class="panelbar">
+      <p class="panelsub">Lenders approve on gross income and the mortgage payment alone.  This tab asks what a financial planner would ask: after taxes, utilities, upkeep, savings and an emergency fund, does the house still fit?  It uses the home and loan from <a href="#buy">Can I buy?</a></p>
+    </div>
+    <div class="layout">
+      <aside class="rail" id="sh-rail" aria-label="Budget assumptions"></aside>
+      <main>
+        <p class="callout" id="sh-home" style="margin:0"></p>
+        <section class="kpis" id="sh-kpis" aria-label="Headline numbers"></section>
+        <section class="card">
+          <h2>Monthly budget: today vs. after buying</h2>
+          <p class="cap" id="sh-bud-cap"></p>
+          <div class="scroll"><table id="sh-bud"></table></div>
+          <p class="callout" id="sh-bud-call"></p>
+        </section>
+        <section class="card">
+          <h2>Planner checklist</h2>
+          <p class="cap">Rules of thumb financial planners use to keep a home from crowding out everything else.  Targets are editable on the left.</p>
+          <div class="score rules2" id="sh-score"></div>
+        </section>
+        <section class="card">
+          <h2>Approved vs. comfortable</h2>
+          <p class="cap" id="sh-cmp-cap"></p>
+          <div class="scroll"><table id="sh-cmp"></table></div>
+        </section>
+        <section class="card" id="sh-rvb-card">
+          <h2>Rent or buy over time</h2>
+          <p class="cap" id="sh-rvb-cap"></p>
+          <div class="chartbox" id="sh-chart"></div>
+          <div class="legend" id="sh-lg"></div>
+          <p class="callout" id="sh-rvb-call"></p>
+        </section>
+        <p class="mini foot">For education and planning practice only, not personalized financial advice.  The guidelines are common planning rules of thumb, not a substitute for a review of your full situation.</p>
       </main>
     </div>
   </section>
@@ -150,6 +188,7 @@
 <script src="common.js"></script>
 <script src="tabs.js"></script>
 <script src="buy.js"></script>
+<script src="should.js"></script>
 <script src="loan.js"></script>
 </body>
 </html>
