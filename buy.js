@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 
-/* Mortgage Decision Planner: "Can I buy?" tab.  Plain JavaScript, no libraries.
+/* Mortgage Decision Planner: "Can I buy? Should I?" tab, lender side ("Can you?").  Plain JavaScript, no libraries.
    Sample households below are FICTIONAL.  Guideline limits are 2026 agency rules, simplified:
    - Conforming loan limit $832,750 (most counties), up to $1,249,125 in high-cost areas (FHFA).
    - FHA limit $541,287 to $1,249,125 by county; upfront MIP 1.75%; annual MIP 0.50%-0.75% (HUD).
@@ -178,7 +178,7 @@ const LISTENERS=[];
 function update(){ save(); render(); LISTENERS.forEach(f=>f()); }
 // Let the "Should I buy?" tab read this tab's home and loan, and re-render when they change.
 const PRESET_LISTENERS=[];
-window.MDP.buy={state:()=>B, calc:o=>calc(o), maxPrice:t=>maxPrice(t), onChange:f=>LISTENERS.push(f), onPreset:f=>PRESET_LISTENERS.push(f), typeName:t=>TYPE_NAME[t]};
+window.MDP.buy={state:()=>B, calc:o=>calc(o), maxPrice:t=>maxPrice(t), onChange:f=>LISTENERS.push(f), onPreset:f=>PRESET_LISTENERS.push(f), typeName:t=>TYPE_NAME[t], status:c=>status(c)};
 function pill(cls,txt){return `<span class="pill ${cls}">${txt}</span>`;}
 function render(){
   const c=calc(), st=status(c);
@@ -191,7 +191,6 @@ function renderKpis(c,st){
     kpi(c.type==="primary"?"Housing ratio":"Housing ratio",c.front==null?"n/a":pct(c.front,1),c.front==null?"Lenders use total debt for second homes and rentals":"Housing payment ÷ gross income · guideline 28%"),
     kpi("Total debt ratio",pct(c.back,1),`All debts ÷ gross income · ${c.L.name} standard ${pct(c.L.stdBack,0)}`),
     kpi("Cash to close",usd(c.cashToClose),c.cashLeft>=0?`${usd(c.cashLeft)} left after closing`:`${usd(-c.cashLeft)} short`),
-    kpi("Verdict",pill(st.cls,st.txt).replace("pill ","pill big "),esc(st.why),st.cls==="ok"),
     kpi("Max price at standard limits",mp.price>=5e6?"$5M+":money(mp.price),mp.why==="cash"?"Limited by cash":mp.why==="limit"?"Limited by loan rules":"Limited by debt-to-income",false)
   ].join("");
 }

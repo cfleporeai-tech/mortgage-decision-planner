@@ -11,13 +11,12 @@
   <header class="top">
     <div>
       <h1>Mortgage Decision Planner</h1>
-      <p class="sub">Can you buy right now, and what will lenders see?  Should you keep, recast, prepay or refinance the loan you have?  One planner for the questions homeowners and buyers are asking in a high-rate market.</p>
+      <p class="sub">Can you buy right now, and should you?  Should you keep, recast, prepay or refinance the loan you have?  One planner for the questions homeowners and buyers are asking in a high-rate market.</p>
     </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Planner sections">
-    <a href="#buy" role="tab" id="tab-buy-link" aria-controls="tab-buy">Can I buy?</a>
-    <a href="#should" role="tab" id="tab-should-link" aria-controls="tab-should">Should I buy?</a>
+    <a href="#buy" role="tab" id="tab-buy-link" aria-controls="tab-buy">Can I buy? Should I?</a>
     <a href="#loan" role="tab" id="tab-loan-link" aria-controls="tab-loan">My current loan</a>
   </nav>
 
@@ -25,7 +24,7 @@
 
   <section class="tabpanel" id="tab-buy" role="tabpanel" aria-labelledby="tab-buy-link">
     <div class="panelbar">
-      <p class="panelsub">Your debt-to-income ratios, the most house your income supports, and the cash you need to close, for a first home, a vacation home or a rental.</p>
+      <p class="panelsub">A lender will tell you whether you <i>can</i> buy: your debt-to-income ratios, the most it will lend and the cash you need.  A financial planner asks whether you <i>should</i>: after taxes, utilities, upkeep, savings and an emergency fund, does the house still fit?  This tab answers both, for a first home, a vacation home or a rental.</p>
       <div class="actions">
         <button class="btn" id="bp-first" type="button">Sample: first home</button>
         <button class="btn" id="bp-vac" type="button">Sample: vacation home</button>
@@ -33,9 +32,16 @@
       </div>
     </div>
     <div class="layout">
-      <aside class="rail" id="buy-rail" aria-label="Purchase assumptions"></aside>
+      <aside class="rail" aria-label="Purchase and budget assumptions">
+        <div id="buy-rail"></div>
+        <div class="railhead">Your budget <span>for "Should you?"</span></div>
+        <div id="sh-rail"></div>
+      </aside>
       <main>
-        <section class="kpis" id="buy-kpis" aria-label="Headline numbers"></section>
+        <section class="hero" id="hero" aria-label="Can you buy, and should you"></section>
+
+        <h2 class="sechead" id="can-sec">Can you? <span>What a lender will see</span></h2>
+        <section class="kpis" id="buy-kpis" aria-label="Lender headline numbers"></section>
         <div class="grid2">
           <section class="card">
             <h2>Monthly housing payment</h2>
@@ -62,30 +68,9 @@
           <div class="chartbox" id="buy-chart" style="margin-top:14px"></div>
           <div class="legend" id="buy-lg"></div>
         </section>
-        <section class="card">
-          <h2>Down payment options</h2>
-          <p class="cap">The same home with different down payments.  Mortgage insurance falls away at 20% down for conventional loans.</p>
-          <div class="scroll"><table id="buy-down"></table></div>
-        </section>
-        <section class="card">
-          <h2>Rules for this purchase</h2>
-          <p class="cap" id="buy-rules-cap"></p>
-          <div class="score rules2" id="buy-rules"></div>
-        </section>
-        <p class="mini foot">For education and planning practice only, not a loan approval or lending advice.  Limits shown are 2026 agency guidelines; lenders can be stricter, and automated underwriting decides the final answer.</p>
-      </main>
-    </div>
-  </section>
 
-  <section class="tabpanel" id="tab-should" role="tabpanel" aria-labelledby="tab-should-link" hidden>
-    <div class="panelbar">
-      <p class="panelsub">Lenders approve on gross income and the mortgage payment alone.  This tab asks what a financial planner would ask: after taxes, utilities, upkeep, savings and an emergency fund, does the house still fit?  It uses the home and loan from <a href="#buy">Can I buy?</a></p>
-    </div>
-    <div class="layout">
-      <aside class="rail" id="sh-rail" aria-label="Budget assumptions"></aside>
-      <main>
-        <p class="callout" id="sh-home" style="margin:0"></p>
-        <section class="kpis" id="sh-kpis" aria-label="Headline numbers"></section>
+        <h2 class="sechead" id="should-sec">Should you? <span>What a financial planner would ask</span></h2>
+        <section class="kpis" id="sh-kpis" aria-label="Planner headline numbers"></section>
         <section class="card">
           <h2>Monthly budget: today vs. after buying</h2>
           <p class="cap" id="sh-bud-cap"></p>
@@ -94,7 +79,7 @@
         </section>
         <section class="card">
           <h2>Planner checklist</h2>
-          <p class="cap">Rules of thumb financial planners use to keep a home from crowding out everything else.  Targets are editable on the left.</p>
+          <p class="cap">Rules of thumb financial planners use to keep a home from crowding out everything else.  Targets are editable in the budget panel on the left.</p>
           <div class="score rules2" id="sh-score"></div>
         </section>
         <section class="card">
@@ -109,7 +94,19 @@
           <div class="legend" id="sh-lg"></div>
           <p class="callout" id="sh-rvb-call"></p>
         </section>
-        <p class="mini foot">For education and planning practice only, not personalized financial advice.  The guidelines are common planning rules of thumb, not a substitute for a review of your full situation.</p>
+
+        <h2 class="sechead">The details <span>Down payment choices and loan rules</span></h2>
+        <section class="card">
+          <h2>Down payment options</h2>
+          <p class="cap">The same home with different down payments.  Mortgage insurance falls away at 20% down for conventional loans.</p>
+          <div class="scroll"><table id="buy-down"></table></div>
+        </section>
+        <section class="card">
+          <h2>Rules for this purchase</h2>
+          <p class="cap" id="buy-rules-cap"></p>
+          <div class="score rules2" id="buy-rules"></div>
+        </section>
+        <p class="mini foot">For education and planning practice only, not a loan approval or personalized financial advice.  Lending limits are 2026 agency guidelines; lenders can be stricter, and automated underwriting decides the final answer.  The planner checks are common rules of thumb.</p>
       </main>
     </div>
   </section>

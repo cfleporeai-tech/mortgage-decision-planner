@@ -2,19 +2,22 @@
 
 A one-page planner for the mortgage questions people are asking in a high-rate market:
 
-1. **Can I buy right now?**  What will lenders see in my debt-to-income ratios, how much house can I afford, and how much cash do I need?  Covers first homes, vacation homes and rental properties.
-2. **Should I buy?**  Approval limits are generous.  After taxes, utilities, upkeep, savings goals and an emergency fund, does the house still fit, or would it leave me house-poor?  And does buying beat renting over the years I'll stay?
-3. **What should I do with the loan I have?**  Keep, recast, prepay or refinance, and what does it cost to give up a low rate?
+1. **Can I buy, and should I?**  A lender answers the first half: debt-to-income ratios, the most it will lend and the cash needed.  A financial planner answers the second: after taxes, utilities, upkeep, savings goals and an emergency fund, does the house still fit, or would it leave you house-poor?  The two answers sit side by side, because approval is a ceiling, not a target.  Covers first homes, vacation homes and rental properties.
+2. **What should I do with the loan I have?**  Keep, recast, prepay or refinance, and what does it cost to give up a low rate?
 
 A 3% mortgage looks like a fixed bill, but it's also an asset.  Replacing $100,000 of 3% debt with a new 7% loan adds about $4,000 of interest in the first year and about $244 to the monthly payment.  On a $355,000 balance at today's rates, the below-market payments are worth over $100,000.  This planner puts numbers on that, and on what a new purchase would look like to a lender.
 
-![Can I buy? tab](docs/screenshot.png)
+![Can I buy? Should I? tab](docs/screenshot.png)
 
 > **All household and loan data in this repo is fictional.**  The sample buyers and loans are made up.  Market rates are real national averages from public data.
 
-## Can I buy?
+## Can I buy? Should I?
 
-- **Headline numbers:** monthly housing payment, housing and total debt ratios, cash to close, a verdict (Comfortable, Approvable, Stretch or Over the limit) and the most house you can buy at standard limits.
+The tab opens with two verdicts next to each other.  **Can you?** is the lender's answer (Comfortable, Approvable, Stretch or Over the limit).  **Should you?** is a planner's answer (Yes comfortably, Yes with trade-offs, or Not at this price).  A line underneath shows the gap between what a lender approves and what the budget comfortably supports.
+
+### Can you?  What a lender will see
+
+- **Headline numbers:** monthly housing payment, housing and total debt ratios, cash to close, and the most house you can buy at standard limits.
 - **Monthly payment:** principal and interest, property tax, insurance, HOA dues and mortgage insurance (PMI, FHA premiums or the VA funding fee).
 - **What lenders will see:** the same home checked against conventional, FHA and VA rules, each with its own down payment minimum, mortgage insurance and debt-to-income limits.  Loans above the conforming limit are treated as jumbo.
 - **How much house can you buy:** the maximum price at comfortable (28% / 36%), standard and maximum debt ratios, solved backward from income, debts, cash and rate.  The table says whether debt-to-income, cash or loan rules set the limit, and a chart shows the debt ratio rising with the price.
@@ -25,7 +28,7 @@ A 3% mortgage looks like a fixed bill, but it's also an asset.  Replacing $100,0
   - **Rental:** 75% of the expected rent offsets the new payment, and you need 15% down and 6 months of reserves.
   - **Both:** FHA and VA are for primary homes only.
 
-### 2026 guidelines used
+#### 2026 lending guidelines used
 
 | Rule | Value | Source |
 | --- | --- | --- |
@@ -39,11 +42,11 @@ A 3% mortgage looks like a fixed bill, but it's also an asset.  Replacing $100,0
 
 PMI is estimated from public rate cards by credit score and loan-to-value; you can type an actual quote.  Jumbo limits are typical lender rules and vary.  Limits change every year, and automated underwriting makes the final call, so treat the verdict as a guide, not an approval.
 
-## Should I buy?
+### Should you?  What a financial planner would ask
 
-![Should I buy? tab](docs/screenshot-should.png)
+![Should you? section](docs/screenshot-should.png)
 
-Lenders approve on gross income and the mortgage payment alone.  This tab uses the same home and loan, then judges the purchase the way a financial planner would.  In the first-home sample, a $165,000 household is approved for up to about $840,000.  At the $525,000 price, all-in housing would take 54% of take-home pay and leave the budget $94 short each month.  A comfortable price is closer to $314,000.
+Lenders approve on gross income and the mortgage payment alone.  This section takes the same home and loan and adds a budget panel (take-home pay, living costs, utilities, maintenance, saving goals, emergency fund), then judges the purchase the way a financial planner would.  In the first-home sample, a $165,000 household is approved for up to about $840,000.  At the $525,000 price, all-in housing would take 54% of take-home pay and leave the budget $94 short each month.  A comfortable price is closer to $314,000.
 
 - **Monthly budget, today vs. after buying:** take-home pay less the mortgage payment, utilities, maintenance, other debts, living costs and saving goals, with the change in what's left each month.
 - **Planner checklist** (each item rated Good, Tight or Red flag, with editable targets):
@@ -121,9 +124,9 @@ Your edits are saved in your browser's local storage.  The sample buttons reset 
 index.html               page layout and tabs
 styles.css               light and dark themes
 common.js                shared formatting, loan math and charts (hand-drawn SVG)
-tabs.js                  tab switching (#buy, #should, #loan)
-buy.js                   Can I buy?: payment, DTI rules, max-price solver, cash to close
-should.js                Should I buy?: budget, planner checklist, comfortable price, rent vs. buy
+tabs.js                  tab switching (#buy, #loan; #should jumps to the planner section)
+buy.js                   Can you?: payment, DTI rules, max-price solver, cash to close
+should.js                Should you?: budget, planner checklist, comfortable price, rent vs. buy, verdict strip
 loan.js                  My current loan: option simulation, break-even solver
 data/rates.js            market-rate snapshot (generated)
 scripts/update_rates.py  refreshes the snapshot from FRED

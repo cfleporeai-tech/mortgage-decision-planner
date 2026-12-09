@@ -150,3 +150,15 @@ td.opt .why{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
 .pill.big{font-size:15px;padding:5px 12px;display:inline-block;margin:4px 0 2px}
 .rules2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));column-gap:28px}
 main a,.panelsub a{color:var(--accent);font-weight:600}
+.railhead{padding:14px 16px 6px;border-top:3px solid var(--accent);font-family:var(--f-display);font-size:17px;font-weight:600}
+.railhead span{display:block;font-family:var(--f-body);font-size:12px;font-weight:400;color:var(--muted)}
+.sechead{font-family:var(--f-display);font-size:22px;font-weight:600;margin:14px 0 -4px;padding-top:10px;border-top:1px solid var(--line)}
+.sechead span{font-family:var(--f-body);font-size:13px;font-weight:400;color:var(--muted);margin-left:8px}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.vq{font-family:var(--f-display);font-size:24px;font-weight:600;line-height:1.1}
+.vs{font-size:12px;color:var(--muted);margin:2px 0 6px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.hr{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.hr b{font-family:var(--f-mono);font-weight:500;text-align:right}
+.hgap{grid-column:1/-1;margin:0;padding:10px 14px;border-radius:8px;background:var(--accent-soft);font-size:14px}

@@ -1,8 +1,8 @@
 (function(){
 "use strict";
 
-/* Mortgage Decision Planner: "Should I buy?" tab.  Plain JavaScript, no libraries.
-   Reads the home and loan from the "Can I buy?" tab and judges the purchase the way a financial planner would:
+/* Mortgage Decision Planner: "Can I buy? Should I?" tab, planner side ("Should you?") and the verdict strip.
+   Plain JavaScript, no libraries.  Reads the home and loan from buy.js and judges the purchase the way a financial planner would:
    on take-home pay, with utilities, upkeep, savings goals, an emergency fund and the rent-vs-buy trade-off.
    Sample budget figures are FICTIONAL.  Targets are common planning rules of thumb and are editable. */
 
@@ -110,7 +110,7 @@ function planPrice(houseTarget){
 const GROUPS=[
  {t:"Take-home & saving",open:true,f:[["takeHome","Monthly take-home pay","usd","All paychecks combined, after taxes, retirement and benefit deductions"],["retPct","Retirement saving from pay","pct","% of gross, already out of take-home"],["match","Employer match","pct"],["goals","Other monthly saving goals","usd","College, brokerage, car or travel funds"]]},
  {t:"Living costs",open:true,f:[["living","Living expenses (monthly)","usd","Food, transport, childcare, insurance, phones, fun. Not housing, utilities or debt payments"],["rentUtil","Utilities today","usd","At your current home"],["utilOwn","Utilities in the new home","usd","Electric, gas, water, sewer, trash, internet. Tenants usually pay them on a rental"],["maintPct","Maintenance & repairs, % of price a year","pct","About 1% for newer homes, 2% or more for older ones"],["moveIn","One-time move-in costs","usd","Movers, furniture, window coverings, first fixes"]]},
- {t:"Safety net",open:true,f:[["efMonths","Emergency fund target (months)","int","Months of essential spending. Six is a common target for homeowners"],["oneIncome","Take-home if one income stops","usd","Use 0 for a single-income household"]]},
+ {t:"Safety net",open:false,f:[["efMonths","Emergency fund target (months)","int","Months of essential spending. Six is a common target for homeowners"],["oneIncome","Take-home if one income stops","usd","Use 0 for a single-income household"]]},
  {t:"Rent vs. buy",open:false,f:[["years","Years you expect to stay","int"],["appr","Home price growth a year","pct"],["rentGrowth","Rent and cost growth a year","pct"],["sellCost","Cost to sell","pct","Agent commission, transfer taxes, repairs and concessions"],["invRet","Return on money not in the house","pct","After tax, on the down payment and monthly savings a renter would invest"]]},
  {t:"Planner targets",open:false,f:[["tHouse","Comfortable all-in housing","pct","% of take-home"],["tStretch","Stretch all-in housing","pct","% of take-home"],["tMargin","Minimum left over each month","pct","% of take-home"]]}
 ];
@@ -145,15 +145,27 @@ function pill(cls,txt){return `<span class="pill ${cls}">${txt}</span>`;}
 function render(){
   const m=model(), rvb=m.t==="primary"?rentVsBuy(m,30):null, items=checks(m,rvb), v=verdictOf(items);
   const comf=planPrice(S.tHouse), stretch=planPrice(S.tStretch);
-  renderHome(m); renderKpis(m,v,comf,rvb); renderBudget(m,v,comf); renderScore(items); renderCmp(m,comf,stretch); renderRvb(m,rvb);
+  renderHero(m,v,comf); renderKpis(m,v,comf,rvb); renderBudget(m,v,comf); renderScore(items); renderCmp(m,comf,stretch); renderRvb(m,rvb);
 }
-function renderHome(m){
-  const c=m.c;
-  document.getElementById("sh-home").innerHTML=`<b>The home from <a href="#buy">Can I buy?</a></b>: ${esc(BUY.typeName(c.type).toLowerCase())}, ${usd(c.price)}, ${pct(c.down,0)} down, ${pct(c.X.rate)} ${c.X.term}-year ${esc(c.L.name)} loan, ${usd(c.pitia)}/mo. Lender verdict there: total debt ${pct(c.back,1)} of gross income. Change the home, loan, income or debts on that tab.`;
+function renderHero(m,v,comf){
+  const c=m.c, ls=BUY.status(c), std=BUY.maxPrice("std").price, mx=BUY.maxPrice("max").price;
+  const row=(k,val)=>`<div class="hr"><span>${k}</span><b>${val}</b></div>`;
+  const gap=std-comf;
+  document.getElementById("hero").innerHTML=
+    `<div class="vcard"><div class="vq">Can you?</div><div class="vs">The lender's answer</div>${pill(ls.cls,ls.txt).replace("pill ","pill big ")}`+
+      row("Total debt vs. gross income",`${pct(c.back,1)} <span class="mini">limit ${pct(c.L.stdBack,0)}</span>`)+
+      row("Approved up to",`${money(std)} <span class="mini">standard · ${money(mx)} max</span>`)+
+      row("Cash to close",usd(c.cashToClose))+`</div>`+
+    `<div class="vcard"><div class="vq">Should you?</div><div class="vs">A financial planner's answer</div>${pill(v.cls,v.txt).replace("pill ","pill big ")}`+
+      row("All-in housing vs. take-home",`${pct(m.share,0)} <span class="mini">target ${pct(S.tHouse,0)}</span>`)+
+      row("Left each month after buying",`<span class="${m.margin>=0?"pos":"neg"}">${sgnUsd(m.margin)}</span>`)+
+      row("Comfortable price",comf?money(comf):"None yet")+`</div>`+
+    `<p class="hgap">${comf&&gap>0?`The lender's standard limit is <b>${money(gap)}</b> above what the budget comfortably supports. Approval is a ceiling, not a target.`
+      :comf&&gap<=0?`Here the budget supports at least as much as the lender will approve, so the lender's limit is the binding one.`
+      :`The budget doesn't support a purchase yet, whatever the lender says.`}</p>`;
 }
 function renderKpis(m,v,comf,rvb){
   document.getElementById("sh-kpis").innerHTML=[
-    kpi("Should you buy?",pill(v.cls,v.txt).replace("pill ","pill big "),`${v.bad} red and ${v.warn} yellow flags on the checklist`,v.cls==="ok"),
     kpi("All-in housing",pct(m.share,0),`${usd(m.houseAll)}/mo of ${usd(m.T)} take-home`),
     kpi("Left each month",`<span class="${m.margin>=0?"pos":"neg"}">${sgnUsd(m.margin)}</span>`,`After all bills and saving goals · today ${sgnUsd(m.marginToday)}`),
     kpi("Emergency fund after",isFinite(m.efM)?m.efM.toFixed(1)+" mo":"—",`${usd(m.cashAfter)} left after closing and move-in`),
@@ -164,7 +176,7 @@ function renderKpis(m,v,comf,rvb){
 function renderBudget(m,v,comf){
   const t=m.t, T=m.T, X=m.X;
   document.getElementById("sh-bud-cap").textContent=t==="primary"
-    ?`Today's column uses your current rent of ${usd(X.housingNow)} from Can I buy?.  Retirement saving of ${usd(X.income*S.retPct/12)}/mo is already out of take-home.`
+    ?`Today's column uses your current housing payment of ${usd(X.housingNow)} from Your household.  Retirement saving of ${usd(X.income*S.retPct/12)}/mo is already out of take-home.`
     :`Your current housing stays; the ${BUY.typeName(t).toLowerCase()} is added on top.${t==="invest"?` Rent counted after a ${pct(VACANCY,0)} vacancy allowance; tenant pays utilities.`:""}`;
   const rows=[
     ["Take-home pay",T,T,""],
@@ -197,7 +209,7 @@ function renderScore(items){
   document.getElementById("sh-score").innerHTML=items.map(i=>`<div class="srow"><div><div class="t">${i.t}</div><div class="v">${i.v}</div></div>${pill(i.g,lab[i.g])}<div class="w">${i.w}</div></div>`).join("");
 }
 function renderCmp(m,comf,stretch){
-  document.getElementById("sh-cmp-cap").textContent=`The same down payment (${pct(m.c.down,0)}), rate and household at different prices. Lender figures come from Can I buy?; planner figures add utilities, upkeep, saving goals and the emergency fund.`;
+  document.getElementById("sh-cmp-cap").textContent=`The same down payment (${pct(m.c.down,0)}), rate and household at different prices. Lender figures come from the section above; planner figures add utilities, upkeep, saving goals and the emergency fund.`;
   const rows=[["Lender maximum",BUY.maxPrice("max").price],["Lender standard",BUY.maxPrice("std").price],["Planner stretch ("+pct(S.tStretch,0)+" of take-home)",stretch],["Planner comfortable ("+pct(S.tHouse,0)+" of take-home)",comf],["Your price",m.c.price]];
   let h=`<thead><tr><th>Price point</th><th>Price</th><th>All-in housing</th><th>% of take-home</th><th>Left each month</th><th>Emergency fund after</th><th>Planner view</th></tr></thead><tbody>`;
   rows.forEach(([n,p])=>{
