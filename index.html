@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mortgage Decision Planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Mortgage Decision Planner</h1>
+      <p class="sub">Keep, recast, prepay or refinance?  See what your current rate is worth against today's rates, what it would cost to give it up, and which move leaves you with the most net worth over the years you expect to keep the loan.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="p-low" type="button">Sample: 3% loan</button>
+      <button class="btn" id="p-high" type="button">Sample: 7.75% loan</button>
+    </div>
+  </header>
+
+  <p class="notice">Sample data: fictional loans and balances.  Market rates are national averages; enter your own quote for a real decision.  Your edits are saved only in this browser.</p>
+
+  <div class="layout">
+    <aside class="rail" id="rail" aria-label="Assumptions">
+      <div class="horizon">
+        <div class="hz-row"><span>Years you'll keep this loan</span><b id="hz-lab"></b></div>
+        <input type="range" id="hz" min="1" max="30" step="1" aria-label="Years you expect to keep the loan">
+        <div class="hz-row mini"><span>Sell, move or refinance after this</span><span id="hz-yr"></span></div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+
+      <section class="card">
+        <h2>Decision matrix</h2>
+        <p class="cap" id="dm-cap"></p>
+        <div class="scroll"><table id="t-dm" class="verdict"></table></div>
+        <p class="callout" id="dm-call"></p>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <div><h2>Net worth compared with keeping your loan</h2><p class="cap" style="margin:0">Savings minus loan balance, each year, relative to doing nothing.  Above zero means the move is ahead.  Hover for detail.</p></div>
+          <label class="chk"><input type="checkbox" id="b-refi" checked> Show refinance lines</label>
+        </div>
+        <div class="chartbox" id="ch-nw"></div>
+        <div class="legend" id="lg-nw"></div>
+      </section>
+
+      <section class="card">
+        <h2>What it costs to give up your rate</h2>
+        <p class="cap" id="gap-cap"></p>
+        <div class="scroll"><table id="t-gap"></table></div>
+        <p class="callout" id="gap-call"></p>
+      </section>
+
+      <div class="grid2">
+        <section class="card">
+          <h2>What would have to be true</h2>
+          <p class="cap">Break-even points over the years you'll keep the loan.</p>
+          <div class="be" id="be"></div>
+        </section>
+        <section class="card">
+          <h2>30-year mortgage rates since 2019</h2>
+          <p class="cap">Freddie Mac weekly average, with your rate and your quote.</p>
+          <div class="chartbox" id="ch-rates"></div>
+          <div class="legend" id="lg-rates"></div>
+          <p class="src" id="src"></p>
+        </section>
+      </div>
+
+      <section class="card">
+        <details class="yt">
+          <summary>Year-by-year detail</summary>
+          <div class="scroll" style="margin-top:12px"><table id="t-year"></table></div>
+        </details>
+      </section>
+
+      <p class="mini foot">For education and planning practice only, not financial, tax or lending advice.  Taxes, fees and lender rules are simplified.</p>
+    </main>
+  </div>
+</div>
+<script src="data/rates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
